@@ -1,0 +1,119 @@
+/* ==================================================== */
+/* СЕКЦІЯ ГАЛЕРЕЇ ТА ФОН */
+/* ==================================================== */
+.gallery-section {
+  position: relative;
+  width: 100%;
+  min-height: 800px; /* Тимчасова висота, поки немає фото */
+  overflow: hidden; /* Щоб світіння і промені не вилазили за краї екрана */
+  padding-top: 100px;
+}
+
+/* ==================================================== */
+/* СВІТЛОВІ ПЛЯМИ (BLUR) */
+/* ==================================================== */
+.gallery-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px); /* 🔥 Головна магія: дуже сильне розмиття */
+  z-index: 1; /* Кладемо на самий низ */
+  pointer-events: none;
+}
+
+/* Фіолетова пляма (зліва чи по центру) */
+.gallery-glow-purple {
+  width: 450px;
+  height: 450px;
+  background: rgba(138, 43, 226, 0.35); /* Напівпрозорий фіолетовий */
+  top: 20%;
+  left: -10%;
+}
+
+/* Жовтувата/тепла пляма (справа внизу, біля променів) */
+.gallery-glow-yellow {
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 180, 50, 0.25); /* Напівпрозорий теплий відтінок */
+  bottom: 0%;
+  right: 15%;
+}
+
+/* ==================================================== */
+/* ПРОМЕНІ З ФІГМИ */
+/* ==================================================== */
+.gallery-light-rays {
+  position: absolute;
+  bottom: -10%; /* Опускаємо в самий низ */
+  right: 0; /* Притискаємо до правого краю */
+  width: 100%;
+  max-width: 1400px; /* Щоб не розтягувалося до пікселів на величезних моніторах */
+  z-index: 2; /* Поверх плям, але під контентом */
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* ==================================================== */
+/* КОНТЕНТ */
+/* ==================================================== */
+.gallery-content-container {
+  position: relative;
+  z-index: 10; /* Контент завжди поверх усього фону! */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.gallery-title {
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  color: #ffffff;
+  margin-bottom: 50px;
+}
+/* ==================================================== */
+/* ЗАГОЛОВОК ТА ЙОГО ОБГОРТКА */
+/* ==================================================== */
+.gallery-title-wrapper {
+  position: relative;
+  display: inline-block; /* 🔥 Робить контейнер рівно шириною в слово "Галерея" */
+  margin-bottom: 30px;
+  z-index: 12;
+}
+
+.gallery-title {
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  color: #ffffff;
+  margin: 0; /* Відступ тепер тримає обгортка */
+}
+
+/* ==================================================== */
+/* КОНФЕТІ БІЛЯ ЗАГОЛОВКА ГАЛЕРЕЇ */
+/* ==================================================== */
+.gal-confetti-title-left {
+  position: absolute;
+  top: -20px;
+  left: -80px; /* 🔥 Тепер воно відраховується рівно від початку букви "Г" */
+  width: 70px;
+  z-index: 15;
+  pointer-events: none;
+  animation: org-sway 4.5s ease-in-out infinite;
+}
+
+.gal-confetti-title-right {
+  position: absolute;
+  top: -10px;
+  right: -70px; /* 🔥 Відраховується від останньої букви "я" */
+  width: 60px;
+  z-index: 15;
+  pointer-events: none;
+  animation: org-sway 5s ease-in-out infinite 1s;
+}
+
+/* 📱 Ховаємо конфеті на телефонах, щоб не лізли на текст */
+@media (max-width: 768px) {
+  .gal-confetti-title-left,
+  .gal-confetti-title-right {
+    display: none;
+  }
+}

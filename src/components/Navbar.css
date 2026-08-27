@@ -1,0 +1,153 @@
+/* ==================================================== */
+/* ГОЛОВНИЙ НАВБАР */
+/* ==================================================== */
+/* ==================================================== */
+/* ГОЛОВНИЙ НАВБАР */
+/* ==================================================== */
+.navbar {
+  width: 100%;
+
+  /* 🔥 Зробили фон трошки прозорим (0.95 замість 1) і додали ефект скла */
+  background-color: rgba(45, 10, 75, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* Для Safari */
+
+  /* 🔥 ГОЛОВНА МАГІЯ: закріплює навбар намертво зверху екрана */
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  z-index: 999; /* Поставив 999, щоб він 100% перекривав усе-усе на сайті */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-logo img {
+  height: 40px; /* Відрегулюй висоту логотипа за потреби */
+  width: auto;
+  display: block;
+}
+
+/* ==================================================== */
+/* ДЕСКТОПНЕ МЕНЮ */
+/* ==================================================== */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Rubik", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.navbar-link:hover {
+  color: #b89fd9;
+}
+
+/* Біла кнопка "Зареєструватись" */
+.navbar-btn {
+  background-color: #ffffff;
+  color: #160926;
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 24px;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s;
+}
+
+.navbar-btn:hover {
+  background-color: #e6e6e6;
+  transform: scale(1.05);
+}
+
+/* ==================================================== */
+/* БУРГЕР-МЕНЮ (Анімація іконок) */
+/* ==================================================== */
+.navbar-hamburger {
+  display: none; /* На комп'ютерах ховаємо */
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 101; /* Має бути поверх виїзного меню */
+}
+
+.navbar-hamburger .bar {
+  width: 28px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* ✖️ Перетворення 3 смужок на хрестик при відкритті */
+.navbar-hamburger.active .bar:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.navbar-hamburger.active .bar:nth-child(2) {
+  opacity: 0;
+}
+.navbar-hamburger.active .bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ==================================================== */
+/* 📱 АДАПТИВНІСТЬ: МОБІЛЬНЕ ВИЇЗНЕ МЕНЮ */
+/* ==================================================== */
+@media (max-width: 900px) {
+  .navbar-container {
+    padding: 15px 20px;
+  }
+
+  .navbar-hamburger {
+    display: flex; /* Показуємо три смужки */
+  }
+
+  /* Ховаємо меню за лівий край екрана */
+  .navbar-menu {
+    position: absolute;
+    top: 100%;
+    left: -100%;
+    width: 100%;
+    background-color: #2d0a4b;
+    flex-direction: column;
+    padding: 40px 20px;
+    gap: 30px;
+    transition: left 0.4s ease; /* Плавний виїзд */
+    box-shadow: 0 15px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Виїжджає на екран, коли натиснуто бургер */
+  .navbar-menu.active {
+    left: 0;
+  }
+
+  .navbar-link {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .navbar-btn {
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    font-size: 18px;
+  }
+}

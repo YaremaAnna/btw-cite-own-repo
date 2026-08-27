@@ -1,0 +1,1632 @@
+/* ==================================================== */
+/* БАЗОВІ СТИЛІ (МОБІЛЬНА ВЕРСІЯ)                       */
+/* ==================================================== */
+.telegram-bot-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #160926;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+  padding-bottom: 100px;
+  overflow-x: clip;
+  z-index: 20;
+  margin-top: -2px;
+}
+
+.telegram-bot-title-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-bottom: 60px;
+  top: -10%;
+}
+
+.telegram-bot-title {
+  text-align: center;
+  font-weight: 400;
+  color: #f7f7f7;
+  line-height: 1.25;
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(40px, 7vw, 67px);
+}
+
+.telegram-bot-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+  padding-right: 16px;
+  gap: 60px;
+}
+
+.telegram-bot-left {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin-top: 16px;
+}
+
+/* 🎨 Хмаринка (Мобілка) */
+.telegram-bot-bubble {
+  position: relative;
+  z-index: 20;
+  width: 50%;
+  left: -20%;
+  transform: rotate(0deg);
+  margin-left: 0;
+  margin-top: 10px;
+  transition: all 300ms;
+}
+
+.telegram-bot-bubble-text-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  padding-bottom: 30px;
+  text-align: center;
+}
+
+.telegram-bot-bubble-text {
+  color: #160926;
+  font-weight: 700;
+  font-size: 18px;
+  transform: rotate(3deg);
+  font-family: "Rubik", sans-serif;
+}
+
+/* 🔮 Скляна плашка */
+.telegram-bot-glass {
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 30px;
+  padding-top: 40px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 10;
+  margin-top: -20px;
+}
+
+.telegram-bot-glass-p1,
+.telegram-bot-glass-p2 {
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: "Rubik", sans-serif;
+}
+
+.telegram-bot-glass-p1 {
+  color: #f7f7f7;
+  margin-bottom: 20px;
+}
+
+.telegram-bot-glass-p2 {
+  color: #b89fd9;
+  font-weight: 400;
+}
+
+.telegram-bot-right {
+  width: 100%;
+  display: flex;
+  align-self: flex-end;
+  position: relative;
+  min-height: 800px;
+}
+
+/* 🌟 Зірки (Мобілка) */
+.telegram-bot-stars {
+  position: absolute;
+  z-index: 0;
+  top: 20%;
+  left: 55%;
+  width: 46%;
+  margin-top: -540px;
+  transform: rotate(0deg);
+  pointer-events: none;
+  transition: all 300ms;
+}
+
+/* 📱 Телефон (Мобілка) */
+.telegram-bot-phone {
+  position: absolute;
+  z-index: 10;
+  top: 20%;
+  left: 43%;
+  width: 60%;
+  margin-top: -520px;
+  transform: rotate(0deg); /* Повернув 0deg як було у твоєму коді */
+  transition: all 300ms;
+}
+
+/* ==================================================== */
+/* ПЛАНШЕТИ (768px - 1023px) - Заморожена колонка       */
+/* ==================================================== */
+@media (min-width: 768px) {
+  .telegram-bot-content {
+    max-width: 700px;
+  }
+  .telegram-bot-bubble {
+    width: 350px;
+    left: -25%;
+  }
+  .telegram-bot-bubble-text {
+    font-size: 22px;
+  }
+  .telegram-bot-glass {
+    padding: 40px;
+    padding-top: 50px;
+  }
+  .telegram-bot-glass-p1,
+  .telegram-bot-glass-p2 {
+    font-size: 16px;
+  }
+  .telegram-bot-stars {
+    width: 400px;
+    left: 55%;
+    margin-top: -450px;
+    top: 0px;
+  }
+  .telegram-bot-phone {
+    width: 450px;
+    left: 47%;
+    margin-top: -420px;
+    top: 0px;
+  }
+}
+
+/* ==================================================== */
+/* НОУТБУКИ (1024px - 1439px) - Рядок, пропорційний макет */
+/* ==================================================== */
+@media (min-width: 1024px) {
+  .telegram-bot-section {
+    padding-top: 100px;
+  }
+  .telegram-bot-title-wrapper {
+    margin-bottom: 60px;
+  }
+
+  .telegram-bot-content {
+    max-width: 1000px; /* Безпечна ширина для ноутбуків */
+    flex-direction: row;
+    align-items: center;
+    padding-left: 40px;
+    padding-right: 40px;
+    gap: 20px;
+  }
+
+  .telegram-bot-left {
+    width: 50%;
+    margin-top: 0px;
+  }
+
+  .telegram-bot-bubble {
+    width: 490px; /* Зменшили хмаринку, щоб влізло */
+    left: -5%;
+    margin-top: 0px;
+  }
+  .telegram-bot-glass {
+    max-width: 440px;
+    margin-top: -20px;
+    padding: 30px;
+  }
+
+  .telegram-bot-right {
+    width: 50%;
+    min-height: 500px;
+  }
+
+  /* На ноутбуці картинки середнього розміру, щоб не налізали на текст */
+  .telegram-bot-stars {
+    width: 500px;
+    top: -20px;
+    margin-top: 0;
+    left: -20px;
+    right: auto;
+  }
+
+  .telegram-bot-phone {
+    width: 600px;
+    top: 20px;
+    margin-top: 0;
+    left: -110px;
+    right: auto;
+  }
+}
+
+/* ==================================================== */
+/* ВЕЛИКІ МОНІТОРИ (від 1440px) - Фіксація по центру    */
+/* ==================================================== */
+@media (min-width: 1440px) {
+  .telegram-bot-section {
+    padding-top: 120px;
+  }
+  .telegram-bot-title-wrapper {
+    margin-bottom: 80px;
+  }
+
+  .telegram-bot-content {
+    /* 🔥 Головна магія тут: контент більше не росте, він блокується на 1300px */
+    max-width: 1300px;
+    padding-left: 60px;
+    padding-right: 60px;
+    gap: 40px;
+  }
+
+  .telegram-bot-bubble {
+    width: 700px;
+    margin-top: 20px;
+    left: -20%;
+    top: -100px;
+  }
+
+  .telegram-bot-glass {
+    max-width: 500px;
+    margin-top: -30px;
+    padding: 40px;
+  }
+
+  .telegram-bot-right {
+    min-height: 700px;
+  }
+
+  /* 🔥 Ідеально великі розміри, як на макеті у Фігмі */
+  .telegram-bot-stars {
+    width: 800px;
+    top: -140px;
+    left: -30px;
+  }
+
+  .telegram-bot-phone {
+    width: 1000px;
+    top: -180px;
+    left: -200px;
+  }
+}
+
+/* ==================================================== */
+/* 🎊 КОНФЕТІ (ДВІ ЗОНИ + ПЛАВНЕ РОЗМИТТЯ)              */
+/* ==================================================== */
+
+.confetti-zone {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Налаштування для окремих фігурок */
+.falling-confetti-piece {
+  position: absolute;
+  top: -100px; /* Починають падати вище екрана */
+  animation: fallingConfetti linear infinite;
+  object-fit: contain;
+}
+
+@keyframes fallingConfetti {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Приховуємо на мобільних і планшетах */
+.confetti-zone-left,
+.confetti-zone-right {
+  display: none;
+}
+
+/* Вмикаємо на десктопі */
+/* Вмикаємо на десктопі */
+@media (min-width: 1024px) {
+  /* 🔥 ЛІВА ЗОНА */
+  .confetti-zone-left {
+    display: block;
+    top: 0%;
+    left: 0%;
+    width: 22%;
+    height: 48%;
+    z-index: 5;
+
+    /* 🔥 ДОДАНО: transparent 0%, black 15% — це робить плавний вхід ЗВЕРХУ */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 15%,
+      black 60%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 15%,
+      black 60%,
+      transparent 100%
+    );
+  }
+
+  /* 🔥 ПРАВА ЗОНА */
+  .confetti-zone-right {
+    display: block;
+    top: 0%;
+    right: 0%;
+    width: 32%;
+    height: 90%;
+    z-index: 30;
+
+    /* 🔥 ДОДАНО: transparent 0%, black 10% — це робить плавний вхід ЗВЕРХУ */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 10%,
+      black 75%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 10%,
+      black 75%,
+      transparent 100%
+    );
+  }
+}
+
+/* ==================================================== */
+/* 📺 ІНТЕРАКТИВНИЙ ТЕЛЕВІЗОР ТА ПУЛЬТ                  */
+/* ==================================================== */
+
+.tv-section-wrapper {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  padding-bottom: 150px;
+}
+
+.tv-container {
+  position: relative;
+  width: 90%;
+  max-width: 850px; /* 🔥 Ідеальний розмір телевізора */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Корпус телевізора */
+.tv-body-image {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
+}
+
+/* 🔥 ЗОНА ЕКРАНА (Спікер + Текст) */
+.tv-screen-content {
+  position: absolute;
+  z-index: 15; /* ПОВЕРХ телевізора */
+
+  /* 🛠️ ТУТ РУХАЙ ЕКРАН: */
+  top: 15%;
+  left: 12%;
+  width: 76%;
+  height: 65%;
+
+  /* Всі фони та обрізки знято! */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Картинка спікера (без фону, не обрізається) */
+.tv-speaker-image {
+  position: absolute;
+  top: -5%;
+  left: 25%;
+  width: 42%;
+  height: 76%;
+  object-fit: contain; /* 🔥 Змінив на contain, щоб картинка показувалась повністю і не обрізалась */
+  z-index: 1;
+}
+
+/* Плашка з текстом (ПРОЗОРА) */
+.tv-speaker-info {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  /* Всі фони та clip-path знято! */
+  background: transparent;
+  padding: 0px 10px 10px 10px; /* Відступи, щоб текст не прилипав до самого низу */
+  text-align: center;
+  top: -20%;
+  left: -0%;
+}
+
+.tv-speaker-name {
+  color: #311258;
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(14px, 2vw, 24px);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.tv-speaker-topic {
+  color: #5c10be;
+  font-family: "Rubik", sans-serif;
+  font-size: clamp(12px, 1.5vw, 16px);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* 🔥 СКЛО */
+.tv-glass-overlay {
+  position: absolute;
+  z-index: 18; /* ПОВЕРХ спікера і тексту */
+
+  /* 🛠️ КООРДИНАТИ СКЛА: */
+  top: 15%;
+  left: 19%;
+  width: 55%;
+  height: 52%;
+  pointer-events: none;
+  object-fit: cover;
+  border-radius: 40px;
+}
+
+/* 🎮 ПУЛЬТ */
+.tv-remote-wrapper {
+  position: absolute;
+  z-index: 25;
+  width: 76%;
+  bottom: -5%;
+  left: 60%;
+  transform: rotate(-0deg);
+  filter: drop-shadow(-15px 20px 30px rgba(0, 0, 0, 0.7));
+  top: 25%;
+}
+
+.tv-remote-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 🔘 КНОПКА TAP НА ПУЛЬТІ */
+.tv-tap-button {
+  position: absolute;
+  top: 7%;
+  left: 8%;
+  width: 61%;
+  aspect-ratio: 1 / 1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  transition:
+    transform 0.1s ease,
+    filter 0.1s ease;
+}
+
+.tv-tap-icon {
+  width: 30%;
+  height: auto;
+  object-fit: contain;
+}
+
+.tv-tap-button:hover {
+  filter: brightness(1.1) drop-shadow(0 0 15px rgba(184, 159, 217, 0.5));
+  transform: scale(1.05);
+}
+
+.tv-tap-button:active {
+  transform: scale(0.95);
+}
+
+@media (min-width: 1440px) {
+  .tv-section-wrapper {
+    margin-top: 150px; /* Додаємо трохи більше повітря зверху для гіганта */
+    padding-bottom: 200px;
+  }
+
+  .tv-container {
+    /* 🔥 МАГІЯ ТУТ: Було 850px, ставимо 1150px. 
+       Оскільки все всередині у відсотках, воно виросте синхронно! */
+    max-width: 1150px;
+  }
+}
+
+/* ==================================================== */
+/* 🎁 БЛОК: РОЗІГРАШІ ТА БЛАГОДІЙНІСТЬ                  */
+/* ==================================================== */
+
+.charity-section-wrapper {
+  position: relative;
+  z-index: 30; /* 🔥 Воно вище за Організаторів (в них z-index: 10) */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+
+  /* 🔥 МАГІЯ: збільшуємо низ блоку (80px) і натягуємо його на наступну секцію (-20px) */
+  padding: 60px 20px 80px 20px;
+  margin-bottom: -20px !important;
+
+  overflow: hidden;
+}
+
+/* 🔥 ФОН: розтягується ідеально під екран */
+.charity-card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  display: block; /* 🔥 Вбиває базовий баг браузера з лінією під картинками */
+}
+.charity-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1000px; /* Пропорційно менше за телевізор */
+  display: flex;
+
+  /* 🔥 МОБІЛЬНА ВЕРСІЯ: Строго в колонку, куля ПІД текстом */
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+}
+
+.charity-text-side {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.charity-title {
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(28px, 4vw, 42px); /* Менший розмір відносно ТБ */
+  color: #b89fd9;
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: 24px; /* Відступ як у Фігмі */
+  text-transform: uppercase;
+}
+
+.charity-text {
+  font-family: "Rubik", sans-serif;
+  font-size: clamp(14px, 1.5vw, 18px);
+  color: #f7f7f7;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* 🔥 Окремий клас для другого абзацу */
+.charity-text-highlight {
+  color: #b89fd9; /* Фіолетовий (потім зміниш на свій) */
+  font-weight: 700; /* Жирний */
+}
+
+.charity-margin-top {
+  margin-top: 24px; /* Відступ між абзацами */
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.charity-image-side {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.charity-ball-container {
+  position: relative;
+  width: 100%;
+  max-width: 320px; /* Контрольований розмір кулі на мобілці */
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.charity-disco-ball {
+  position: absolute;
+  width: 150%;
+  height: auto;
+  left: -10%;
+  z-index: 2;
+  border-radius: 50%;
+  filter: drop-shadow(25px 25px 100px rgba(24, 24, 24, 1));
+}
+
+.charity-ring-text {
+  position: absolute;
+  width: 107%;
+  left: 6%;
+  top: -5%;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  animation: spinText 20s linear infinite;
+}
+
+@keyframes spinText {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================================================== */
+/* 🔥 ДЕСКТОП (ЖОРСТКІ РАМКИ, ЩОБ НЕ НАКЛАДАЛОСЯ)       */
+/* ==================================================== */
+@media (min-width: 600px) {
+  .charity-disco-ball {
+    left: -20%;
+  }
+  .charity-ring-text {
+    left: -3.5%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .charity-section-wrapper {
+    padding: 80px 40px; /* Більше фону зверху/знизу на ПК */
+    text-align: left;
+  }
+
+  .charity-card {
+    flex-direction: row; /* Текст зліва, куля справа */
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px; /* Жорсткий відступ між ними */
+  }
+
+  .charity-text-side {
+    width: 50%; /* Жорстко займає половину */
+    max-width: 500px;
+  }
+
+  .charity-image-side {
+    width: 45%; /* Жорстко займає праву частину */
+    max-width: 400px;
+    justify-content: flex-end;
+  }
+
+  .charity-ball-container {
+    max-width: 400px; /* Ідеальний розмір для ПК */
+  }
+}
+/* 🔥 Тільки анімація і курсор, жодного втручання в розміри! */
+.charity-ball-link {
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.charity-ball-link:hover {
+  transform: scale(1.05);
+}
+
+.charity-ball-link:active {
+  transform: scale(0.95);
+}
+/* 🔥 Легке погойдування на місці (левітація) */
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    /* Піднімаються на 8px вгору і ледь-ледь крутяться */
+    transform: translateY(-8px) rotate(8deg);
+  }
+}
+
+.confetti-1 {
+  animation: sway 3s ease-in-out infinite;
+}
+.confetti-2 {
+  animation: sway 4s ease-in-out infinite 1s; /* Затримка, щоб рухались не синхронно */
+}
+.confetti-3 {
+  animation: sway 3.5s ease-in-out infinite 0.5s;
+}
+/* ==================================================== */
+/* БАЗОВІ СТИЛІ (МОБІЛЬНА ВЕРСІЯ)                       */
+/* ==================================================== */
+.telegram-bot-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #160926;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px;
+  padding-bottom: 100px;
+  overflow-x: clip;
+  z-index: 20;
+  margin-top: -2px;
+}
+
+.telegram-bot-title-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-left: 16px;
+  padding-right: 16px;
+  margin-bottom: 60px;
+  top: -10%;
+}
+
+.telegram-bot-title {
+  text-align: center;
+  font-weight: 400;
+  color: #f7f7f7;
+  line-height: 1.25;
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(40px, 7vw, 67px);
+}
+
+.telegram-bot-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+  padding-right: 16px;
+  gap: 60px;
+}
+
+.telegram-bot-left {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin-top: 16px;
+}
+
+/* 🎨 Хмаринка (Мобілка) */
+.telegram-bot-bubble {
+  position: relative;
+  z-index: 20;
+  width: 50%;
+  left: -20%;
+  transform: rotate(0deg);
+  margin-left: 0;
+  margin-top: 10px;
+  transition: all 300ms;
+}
+
+.telegram-bot-bubble-text-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  padding-bottom: 30px;
+  text-align: center;
+}
+
+.telegram-bot-bubble-text {
+  color: #160926;
+  font-weight: 700;
+  font-size: 18px;
+  transform: rotate(3deg);
+  font-family: "Rubik", sans-serif;
+}
+
+/* 🔮 Скляна плашка */
+.telegram-bot-glass {
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 30px;
+  padding-top: 40px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 10;
+  margin-top: -20px;
+}
+
+.telegram-bot-glass-p1,
+.telegram-bot-glass-p2 {
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: "Rubik", sans-serif;
+}
+
+.telegram-bot-glass-p1 {
+  color: #f7f7f7;
+  margin-bottom: 20px;
+}
+
+.telegram-bot-glass-p2 {
+  color: #b89fd9;
+  font-weight: 400;
+}
+
+.telegram-bot-right {
+  width: 100%;
+  display: flex;
+  align-self: flex-end;
+  position: relative;
+  min-height: 800px;
+}
+
+/* 🌟 Зірки (Мобілка) */
+.telegram-bot-stars {
+  position: absolute;
+  z-index: 0;
+  top: 20%;
+  left: 55%;
+  width: 46%;
+  margin-top: -540px;
+  transform: rotate(0deg);
+  pointer-events: none;
+  transition: all 300ms;
+}
+
+/* 📱 Телефон (Мобілка) */
+.telegram-bot-phone {
+  position: absolute;
+  z-index: 10;
+  top: 20%;
+  left: 43%;
+  width: 60%;
+  margin-top: -520px;
+  transform: rotate(0deg); /* Повернув 0deg як було у твоєму коді */
+  transition: all 300ms;
+}
+
+/* ==================================================== */
+/* ПЛАНШЕТИ (768px - 1023px) - Заморожена колонка       */
+/* ==================================================== */
+@media (min-width: 768px) {
+  .telegram-bot-content {
+    max-width: 700px;
+  }
+  .telegram-bot-bubble {
+    width: 350px;
+    left: -25%;
+  }
+  .telegram-bot-bubble-text {
+    font-size: 22px;
+  }
+  .telegram-bot-glass {
+    padding: 40px;
+    padding-top: 50px;
+  }
+  .telegram-bot-glass-p1,
+  .telegram-bot-glass-p2 {
+    font-size: 16px;
+  }
+  .telegram-bot-stars {
+    width: 400px;
+    left: 55%;
+    margin-top: -450px;
+    top: 0px;
+  }
+  .telegram-bot-phone {
+    width: 450px;
+    left: 47%;
+    margin-top: -420px;
+    top: 0px;
+  }
+}
+
+/* ==================================================== */
+/* НОУТБУКИ (1024px - 1439px) - Рядок, пропорційний макет */
+/* ==================================================== */
+@media (min-width: 1024px) {
+  .telegram-bot-section {
+    padding-top: 100px;
+  }
+  .telegram-bot-title-wrapper {
+    margin-bottom: 60px;
+  }
+
+  .telegram-bot-content {
+    max-width: 1000px; /* Безпечна ширина для ноутбуків */
+    flex-direction: row;
+    align-items: center;
+    padding-left: 40px;
+    padding-right: 40px;
+    gap: 20px;
+  }
+
+  .telegram-bot-left {
+    width: 50%;
+    margin-top: 0px;
+  }
+
+  .telegram-bot-bubble {
+    width: 490px; /* Зменшили хмаринку, щоб влізло */
+    left: -5%;
+    margin-top: 0px;
+  }
+  .telegram-bot-glass {
+    max-width: 440px;
+    margin-top: -20px;
+    padding: 30px;
+  }
+
+  .telegram-bot-right {
+    width: 50%;
+    min-height: 500px;
+  }
+
+  /* На ноутбуці картинки середнього розміру, щоб не налізали на текст */
+  .telegram-bot-stars {
+    width: 500px;
+    top: -20px;
+    margin-top: 0;
+    left: -20px;
+    right: auto;
+  }
+
+  .telegram-bot-phone {
+    width: 600px;
+    top: 20px;
+    margin-top: 0;
+    left: -110px;
+    right: auto;
+  }
+}
+
+/* ==================================================== */
+/* ВЕЛИКІ МОНІТОРИ (від 1440px) - Фіксація по центру    */
+/* ==================================================== */
+@media (min-width: 1440px) {
+  .telegram-bot-section {
+    padding-top: 120px;
+  }
+  .telegram-bot-title-wrapper {
+    margin-bottom: 80px;
+  }
+
+  .telegram-bot-content {
+    /* 🔥 Головна магія тут: контент більше не росте, він блокується на 1300px */
+    max-width: 1300px;
+    padding-left: 60px;
+    padding-right: 60px;
+    gap: 40px;
+  }
+
+  .telegram-bot-bubble {
+    width: 700px;
+    margin-top: 20px;
+    left: -20%;
+    top: -100px;
+  }
+
+  .telegram-bot-glass {
+    max-width: 500px;
+    margin-top: -30px;
+    padding: 40px;
+  }
+
+  .telegram-bot-right {
+    min-height: 700px;
+  }
+
+  /* 🔥 Ідеально великі розміри, як на макеті у Фігмі */
+  .telegram-bot-stars {
+    width: 800px;
+    top: -140px;
+    left: -30px;
+  }
+
+  .telegram-bot-phone {
+    width: 1000px;
+    top: -180px;
+    left: -200px;
+  }
+}
+
+/* ==================================================== */
+/* 🎊 КОНФЕТІ (ДВІ ЗОНИ + ПЛАВНЕ РОЗМИТТЯ)              */
+/* ==================================================== */
+
+.confetti-zone {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Налаштування для окремих фігурок */
+.falling-confetti-piece {
+  position: absolute;
+  top: -100px; /* Починають падати вище екрана */
+  animation: fallingConfetti linear infinite;
+  object-fit: contain;
+}
+
+@keyframes fallingConfetti {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Приховуємо на мобільних і планшетах */
+.confetti-zone-left,
+.confetti-zone-right {
+  display: none;
+}
+
+/* Вмикаємо на десктопі */
+/* Вмикаємо на десктопі */
+@media (min-width: 1024px) {
+  /* 🔥 ЛІВА ЗОНА */
+  .confetti-zone-left {
+    display: block;
+    top: 0%;
+    left: 0%;
+    width: 22%;
+    height: 48%;
+    z-index: 5;
+
+    /* 🔥 ДОДАНО: transparent 0%, black 15% — це робить плавний вхід ЗВЕРХУ */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 15%,
+      black 60%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 15%,
+      black 60%,
+      transparent 100%
+    );
+  }
+
+  /* 🔥 ПРАВА ЗОНА */
+  .confetti-zone-right {
+    display: block;
+    top: 0%;
+    right: 0%;
+    width: 32%;
+    height: 90%;
+    z-index: 30;
+
+    /* 🔥 ДОДАНО: transparent 0%, black 10% — це робить плавний вхід ЗВЕРХУ */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 10%,
+      black 75%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 10%,
+      black 75%,
+      transparent 100%
+    );
+  }
+}
+
+/* ==================================================== */
+/* 📺 ІНТЕРАКТИВНИЙ ТЕЛЕВІЗОР ТА ПУЛЬТ                  */
+/* ==================================================== */
+
+.tv-section-wrapper {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  padding-bottom: 150px;
+}
+
+.tv-container {
+  position: relative;
+  width: 90%;
+  max-width: 850px; /* 🔥 Ідеальний розмір телевізора */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Корпус телевізора */
+.tv-body-image {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
+}
+
+/* 🔥 ЗОНА ЕКРАНА (Спікер + Текст) */
+.tv-screen-content {
+  position: absolute;
+  z-index: 15; /* ПОВЕРХ телевізора */
+
+  /* 🛠️ ТУТ РУХАЙ ЕКРАН: */
+  top: 15%;
+  left: 12%;
+  width: 76%;
+  height: 65%;
+
+  /* Всі фони та обрізки знято! */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Картинка спікера (без фону, не обрізається) */
+.tv-speaker-image {
+  position: absolute;
+  top: -5%;
+  left: 25%;
+  width: 42%;
+  height: 76%;
+  object-fit: contain; /* 🔥 Змінив на contain, щоб картинка показувалась повністю і не обрізалась */
+  z-index: 1;
+}
+
+/* Плашка з текстом (ПРОЗОРА) */
+.tv-speaker-info {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  /* Всі фони та clip-path знято! */
+  background: transparent;
+  padding: 0px 10px 10px 10px; /* Відступи, щоб текст не прилипав до самого низу */
+  text-align: center;
+  top: -20%;
+  left: -0%;
+}
+
+.tv-speaker-name {
+  color: #311258;
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(14px, 2vw, 24px);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.tv-speaker-topic {
+  color: #5c10be;
+  font-family: "Rubik", sans-serif;
+  font-size: clamp(12px, 1.5vw, 16px);
+  margin: 0;
+  font-weight: 500;
+}
+
+/* 🔥 СКЛО */
+.tv-glass-overlay {
+  position: absolute;
+  z-index: 18; /* ПОВЕРХ спікера і тексту */
+
+  /* 🛠️ КООРДИНАТИ СКЛА: */
+  top: 15%;
+  left: 19%;
+  width: 55%;
+  height: 52%;
+  pointer-events: none;
+  object-fit: cover;
+  border-radius: 40px;
+}
+
+/* 🎮 ПУЛЬТ */
+.tv-remote-wrapper {
+  position: absolute;
+  z-index: 25;
+  width: 76%;
+  bottom: -5%;
+  left: 60%;
+  transform: rotate(-0deg);
+  filter: drop-shadow(-15px 20px 30px rgba(0, 0, 0, 0.7));
+  top: 25%;
+}
+
+.tv-remote-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 🔘 КНОПКА TAP НА ПУЛЬТІ */
+.tv-tap-button {
+  position: absolute;
+  top: 7%;
+  left: 8%;
+  width: 61%;
+  aspect-ratio: 1 / 1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  transition:
+    transform 0.1s ease,
+    filter 0.1s ease;
+}
+
+.tv-tap-icon {
+  width: 30%;
+  height: auto;
+  object-fit: contain;
+}
+
+.tv-tap-button:hover {
+  filter: brightness(1.1) drop-shadow(0 0 15px rgba(184, 159, 217, 0.5));
+  transform: scale(1.05);
+}
+
+.tv-tap-button:active {
+  transform: scale(0.95);
+}
+
+@media (min-width: 1440px) {
+  .tv-section-wrapper {
+    margin-top: 150px; /* Додаємо трохи більше повітря зверху для гіганта */
+    padding-bottom: 200px;
+  }
+
+  .tv-container {
+    /* 🔥 МАГІЯ ТУТ: Було 850px, ставимо 1150px. 
+       Оскільки все всередині у відсотках, воно виросте синхронно! */
+    max-width: 1150px;
+  }
+}
+
+/* ==================================================== */
+/* 🎁 БЛОК: РОЗІГРАШІ ТА БЛАГОДІЙНІСТЬ                  */
+/* ==================================================== */
+
+.charity-section-wrapper {
+  position: relative;
+  z-index: 30; /* 🔥 Воно вище за Організаторів (в них z-index: 10) */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+
+  /* 🔥 МАГІЯ: збільшуємо низ блоку (80px) і натягуємо його на наступну секцію (-20px) */
+  padding: 60px 20px 80px 20px;
+  margin-bottom: -20px !important;
+
+  overflow: hidden;
+}
+
+/* 🔥 ФОН: розтягується ідеально під екран */
+.charity-card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  display: block; /* 🔥 Вбиває базовий баг браузера з лінією під картинками */
+}
+.charity-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1000px; /* Пропорційно менше за телевізор */
+  display: flex;
+
+  /* 🔥 МОБІЛЬНА ВЕРСІЯ: Строго в колонку, куля ПІД текстом */
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+}
+
+.charity-text-side {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.charity-title {
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(28px, 4vw, 42px); /* Менший розмір відносно ТБ */
+  color: #b89fd9;
+  line-height: 1.2;
+  margin-top: 0;
+  margin-bottom: 24px; /* Відступ як у Фігмі */
+  text-transform: uppercase;
+}
+
+.charity-text {
+  font-family: "Rubik", sans-serif;
+  font-size: clamp(14px, 1.5vw, 18px);
+  color: #f7f7f7;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* 🔥 Окремий клас для другого абзацу */
+.charity-text-highlight {
+  color: #b89fd9; /* Фіолетовий (потім зміниш на свій) */
+  font-weight: 700; /* Жирний */
+}
+
+.charity-margin-top {
+  margin-top: 24px; /* Відступ між абзацами */
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.charity-image-side {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.charity-ball-container {
+  position: relative;
+  width: 100%;
+  max-width: 320px; /* Контрольований розмір кулі на мобілці */
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.charity-disco-ball {
+  position: absolute;
+  width: 150%;
+  height: auto;
+  left: -10%;
+  z-index: 2;
+  border-radius: 50%;
+  filter: drop-shadow(25px 25px 100px rgba(24, 24, 24, 1));
+}
+
+.charity-ring-text {
+  position: absolute;
+  width: 107%;
+  left: 6%;
+  top: -5%;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  animation: spinText 20s linear infinite;
+}
+
+@keyframes spinText {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================================================== */
+/* 🔥 ДЕСКТОП (ЖОРСТКІ РАМКИ, ЩОБ НЕ НАКЛАДАЛОСЯ)       */
+/* ==================================================== */
+@media (min-width: 600px) {
+  .charity-disco-ball {
+    left: -20%;
+  }
+  .charity-ring-text {
+    left: -3.5%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .charity-section-wrapper {
+    padding: 80px 40px; /* Більше фону зверху/знизу на ПК */
+    text-align: left;
+  }
+
+  .charity-card {
+    flex-direction: row; /* Текст зліва, куля справа */
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px; /* Жорсткий відступ між ними */
+  }
+
+  .charity-text-side {
+    width: 50%; /* Жорстко займає половину */
+    max-width: 500px;
+  }
+
+  .charity-image-side {
+    width: 45%; /* Жорстко займає праву частину */
+    max-width: 400px;
+    justify-content: flex-end;
+  }
+
+  .charity-ball-container {
+    max-width: 400px; /* Ідеальний розмір для ПК */
+  }
+}
+/* 🔥 Тільки анімація і курсор, жодного втручання в розміри! */
+.charity-ball-link {
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.charity-ball-link:hover {
+  transform: scale(1.05);
+}
+
+.charity-ball-link:active {
+  transform: scale(0.95);
+}
+/* 🔥 Легке погойдування на місці (левітація) */
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    /* Піднімаються на 8px вгору і ледь-ледь крутяться */
+    transform: translateY(-8px) rotate(8deg);
+  }
+}
+
+.confetti-1 {
+  animation: sway 3s ease-in-out infinite;
+}
+.confetti-2 {
+  animation: sway 4s ease-in-out infinite 1s; /* Затримка, щоб рухались не синхронно */
+}
+.confetti-3 {
+  animation: sway 3.5s ease-in-out infinite 0.5s;
+}
+
+/* ==================================================== */
+/* 🔥 ТЕЛЕФОН + ЛАМПОЧКА (ШАРИ ТА АНІМАЦІЇ)             */
+/* ==================================================== */
+
+/* Контейнер посилання-лампочки */
+.bot-bulb-link {
+  position: absolute;
+
+  /* 🔥 ТУТ НАЛАШТОВУВАТИ: Позиція лампочки відносно телефону */
+  top: 9%; /* Рухай вгору/вниз (збільшуй/зменшуй відсоток) */
+  left: 20%; /* Рухай вліво/вправо */
+  width: 65%; /* Змінюй розмір самої лампочки */
+
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bot-bulb-img {
+  transition: all 0.3s ease;
+  width: 150%;
+  left: -30%;
+  top: 0%;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+}
+
+/* Анімація ТІЛЬКИ для лампочки при наведенні */
+.bot-bulb-link:hover {
+  transform: scale(1.1) translateY(-10px);
+}
+.bot-bulb-link:hover .bot-bulb-img {
+  filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.9));
+}
+
+/* Пульсуюче світло МІЖ телефоном і лампочкою */
+.bot-bulb-glow {
+  position: absolute;
+
+  /* 🔥 ТУТ НАЛАШТОВУВАТИ: Центр світла має збігатися з лампочкою */
+  top: 65%;
+  left: 45%;
+
+  transform: translate(-50%, -50%);
+  width: 60%; /* Наскільки великою буде світлова пляма */
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  pointer-events: none; /* Щоб світло не перекривало клік по кнопці */
+
+  /* Градієнт від білого центру до фіолетового краю */
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(184, 159, 217, 0.6) 30%,
+    rgba(77, 10, 161, 0) 70%
+  );
+  animation: bulbPulse 2s infinite alternate;
+}
+
+/* Дихання лампочки */
+@keyframes bulbPulse {
+  0% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+/* Анімація дихання/пульсації лампочки */
+@keyframes bulbPulse {
+  0% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}

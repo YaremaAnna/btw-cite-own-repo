@@ -1,0 +1,139 @@
+@import url("https://fonts.googleapis.com/css2?family=Work+Sans:wght@600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Rubik+One&family=Rubik:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Rubik+One&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #241333;
+}
+@keyframes fall-confetti {
+  0% {
+    /* Починають високо за межами екрана (нізвідки) */
+    transform: translateY(-20vh) rotate(0deg) translateX(0px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1; /* Плавно проявляються */
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    /* Летять далеко вниз і трохи зміщуються вбік */
+    transform: translateY(2000px) rotate(720deg) translateX(150px);
+    opacity: 0; /* Плавно зникають внизу */
+  }
+}
+
+.animate-confetti {
+  animation: fall-confetti linear infinite;
+}
+
+/* Анімація для диско-кулі: плавне розгойдування + рух по вертикалі */
+@keyframes sway-disco-ball {
+  0% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-15px);
+  }
+  100% {
+    transform: rotate(-3deg) translateY(0px);
+  }
+}
+
+.animate-disco-ball {
+  /* ВАЖЛИВО: transform-origin: top center гарантує, що куля гойдається від ланцюжка зверху, а не крутиться навколо свого центру */
+  transform-origin: top center;
+  animation: sway-disco-ball 7s ease-in-out infinite;
+}
+
+@keyframes fade-in-3d {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-show-3d {
+  opacity: 0; /* Робить невидимим на старті */
+  animation: fade-in-3d 1.5s ease-in-out 3.5s forwards; /* Чекає 3.5 секунди, потім плавно з'являється за 1.5 сек */
+}
+
+@keyframes fall-and-spin {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    /* Значення 500px підбери під реальну висоту свого банера */
+    transform: translateY(500px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.confetti-1 {
+  animation: fall-and-spin 4s linear infinite;
+}
+.confetti-2 {
+  /* Затримка 1s (delay), щоб вони падали в різний час */
+  animation: fall-and-spin 5s linear infinite 1s;
+}
+.confetti-3 {
+  animation: fall-and-spin 6s linear infinite 2s;
+}
+
+/* Анімація для нашої стрічки */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.my-marquee {
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.my-marquee-reverse {
+  animation: marquee-scroll 45s linear infinite reverse;
+}
+
+@keyframes marquee-scroll1 {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.my-marquee1 {
+  animation: marquee-scroll1 35s linear infinite;
+}
+
+.my-marquee-reverse1 {
+  animation: marquee-scroll1 20s linear infinite reverse;
+}

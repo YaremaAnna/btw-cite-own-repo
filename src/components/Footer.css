@@ -1,0 +1,95 @@
+/* ==================================================== */
+/* ГОЛОВНИЙ ФОН ФУТЕРА */
+/* ==================================================== */
+.footer-section {
+  width: 100%;
+  background-color: #170a21; /* Дуже темний фіолетовий фон */
+  padding: 25px 0;
+  position: relative;
+  z-index: 20;
+}
+
+/* ==================================================== */
+/* КОНТЕЙНЕР (РОЗКИДАЄ ЕЛЕМЕНТИ ПО КРАЯХ) */
+/* ==================================================== */
+.footer-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between; /* 🔥 Саме це розтягує їх по боках! */
+  align-items: center;
+}
+
+/* ==================================================== */
+/* ЛОГОТИП (ЛІВОРУЧ) */
+/* ==================================================== */
+.footer-left {
+  display: flex;
+  align-items: center;
+}
+
+.footer-logo {
+  height: 65px; /* Великий логотип */
+  width: auto;
+  display: block;
+}
+
+/* ==================================================== */
+/* СОЦІАЛЬНІ МЕРЕЖІ (ПО ЦЕНТРУ) */
+/* ==================================================== */
+.footer-center {
+  display: flex;
+  gap: 25px; /* Відстань між іконками */
+  align-items: center;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-link img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain; /* Ідеальні квадрати */
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  opacity: 0.9;
+}
+
+.social-link:hover img {
+  transform: translateY(-4px);
+  opacity: 1;
+}
+
+/* ==================================================== */
+/* РІК (ПРАВОРУЧ) */
+/* ==================================================== */
+.footer-right {
+  display: flex;
+  align-items: center;
+}
+
+.footer-year {
+  font-family: "Rubik One", sans-serif; /* Жирний шрифт */
+  font-size: 28px;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* ==================================================== */
+/* 📱 АДАПТИВ ПІД МОБІЛЬНІ ТЕЛЕФОНИ */
+/* ==================================================== */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column; /* На телефонах складаємо все в стовпчик */
+    gap: 30px;
+    padding: 0 20px;
+    justify-content: center;
+    text-align: center;
+  }
+}

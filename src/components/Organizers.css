@@ -1,0 +1,519 @@
+/* ==================================================== */
+/* ГОЛОВНА СЕКЦІЯ ТА ФОН */
+/* ==================================================== */
+.organizers-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #1a0b2e;
+  overflow: hidden;
+  z-index: 10;
+
+  /* 🔥 ПРИМУСОВО залазимо ПІД верхню секцію */
+}
+
+.org-bg-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.org-glow {
+  position: absolute;
+  filter: blur(170px);
+  opacity: 0.4;
+}
+
+.org-glow-1 {
+  width: 90vw;
+  height: 20vw;
+  background-color: #4d0aa1;
+  top: -15%;
+  right: 10%;
+  transform: rotate(144deg);
+}
+
+.org-glow-2 {
+  width: 90vw;
+  height: 15vw;
+  background-color: #4d0aa1;
+  top: 70%;
+  left: 5%;
+  transform: rotate(-144deg);
+}
+
+/* ==================================================== */
+/* ВЕЛИКА ЗІРКА ТА КОНФЕТІ */
+/* ==================================================== */
+.org-bg-star {
+  position: absolute;
+  top: 30%;
+  left: -17%;
+  width: 55vw;
+  min-width: 600px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.org-confetti-left {
+  position: absolute;
+  top: 15%;
+  left: -80px;
+  width: 200px;
+  z-index: 20;
+  pointer-events: none;
+  animation: org-sway 4s ease-in-out infinite;
+}
+
+.org-confetti-right {
+  position: absolute;
+  top: 35%;
+  right: -50px;
+  width: 100px;
+  z-index: 20;
+  pointer-events: none;
+  animation: org-sway 5s ease-in-out infinite 1s;
+}
+
+@keyframes org-sway {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+/* ==================================================== */
+/* КОНТЕЙНЕР ТА СІТКА ОРГАНІЗАТОРІВ */
+/* ==================================================== */
+.org-content-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.org-main-title {
+  text-align: center;
+  color: #ffffff;
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(36px, 5vw, 54px);
+  text-transform: uppercase;
+  margin-bottom: 70px;
+  margin-top: 20px;
+}
+
+.org-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 50px;
+}
+
+@media (min-width: 1024px) {
+  .org-grid-layout {
+    grid-template-columns: 380px 1fr;
+    gap: 40px;
+  }
+}
+
+.org-left-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.org-right-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================================================== */
+/* ТИПОГРАФІКА В КАРТКАХ */
+/* ==================================================== */
+.org-card-title {
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  color: #ffffff;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.org-card-text {
+  font-family: "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  color: #f7f7f7;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.org-right-title {
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  color: #ffffff;
+  margin-top: -8px;
+  margin-bottom: 15px;
+  line-height: 1;
+}
+
+.org-right-description {
+  font-family: "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  color: #e2e8f0;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 95%;
+}
+
+.org-bottom-text-wrapper {
+  margin-top: 80px;
+  width: 100%;
+  padding: 0 10px;
+}
+
+.org-bottom-text {
+  font-family: "Rubik", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: #f7f7f7;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==================================================== */
+/* ДИЗАЙН КАРТОК ТА КНОПКИ */
+/* ==================================================== */
+.org-mission-card {
+  width: 100%;
+  height: 520px;
+  background: rgba(140, 110, 180, 0.6) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 5px solid #b89fd9 !important;
+  border-radius: 15px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.org-mission-logo {
+  margin-top: auto;
+  width: 75%;
+  align-self: center;
+}
+
+.org-join-btn {
+  width: 100%;
+  background-color: #5c10be;
+  color: white;
+  font-family: "Rubik", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  text-transform: uppercase;
+  padding: 22px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  margin-top: 40px;
+  box-shadow: 0 15px 30px rgba(28, 16, 43, 1);
+  transition:
+    transform 0.2s ease,
+    background-color 0.3s ease;
+}
+
+.org-join-btn:hover {
+  background-color: #4a0d99;
+  transform: translateY(-2px);
+}
+
+.org-info-card-light {
+  width: 100%;
+  min-height: 160px;
+  background: rgba(184, 159, 217, 0.73);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 5px solid #b89fd9;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.org-info-card-dark {
+  width: 100%;
+  min-height: 180px;
+  background: transparent;
+  backdrop-filter: blur(16px);
+  border: 2px solid #b89fd9;
+  border-radius: 15px;
+  padding: 30px;
+}
+
+/* ==================================================== */
+/* ГАЛЕРЕЯ ТА ЇЇ ФОН */
+/* ==================================================== */
+.gallery-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gallery-glow-purple {
+  width: 1000px;
+  height: 500px;
+  background: rgba(138, 43, 226, 0.35);
+  bottom: -10%;
+  left: -5%;
+  transform: rotate(40deg);
+}
+
+.gallery-glow-yellow {
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 180, 50, 0.07);
+  bottom: 0%;
+  right: 15%;
+}
+
+.gallery-light-rays {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  max-width: 1400px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.gallery-content-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin: 50px auto 0;
+  padding-bottom: 100px;
+  text-align: center;
+}
+
+/* ==================================================== */
+/* ЗАГОЛОВОК ТА ОБГОРТКА ГАЛЕРЕЇ */
+/* ==================================================== */
+.gallery-title {
+  font-family: "Rubik One", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  color: #ffffff;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 12;
+}
+
+.gallery-masonry-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==================================================== */
+/* СІТКА ФОТОГРАФІЙ (MASONRY НА FLEXBOX) */
+/* ==================================================== */
+.gallery-masonry {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 950px;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 768px) {
+  .gallery-masonry {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+  }
+}
+
+.gal-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.gal-item {
+  width: 100%;
+}
+
+.gal-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+  margin-left: 0;
+}
+
+.gal-item img:hover {
+  transform: scale(1.03);
+}
+
+/* ==================================================== */
+/* ІНДИВІДУАЛЬНІ ПРОПОРЦІЇ ТА ВИРІВНЮВАННЯ (ЯК У ФІГМІ) */
+/* ==================================================== */
+@media (min-width: 768px) {
+  /* --- ЛІВА КОЛОНКА --- */
+  .gal-column:nth-child(1) {
+    margin-top: 0px; /* 🔥 Опускаємо рівно на стільки ж, як і праву колонку */
+    align-items: flex-end; /* 🔥 Притискаємо до правого краю, щоб 4-та картинка вилізла вліво */
+  }
+
+  .gal-img-1 {
+    width: 85%;
+  }
+  .gal-img-1 img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .gal-img-4 {
+    width: 125%;
+  } /* 🔥 Картинка ширша за колонку, тому вилазить вліво! */
+  .gal-img-4 img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .gal-img-7 {
+    width: 85%;
+  }
+  .gal-img-7 img {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* --- ЦЕНТРАЛЬНА КОЛОНКА --- */
+  .gal-column:nth-child(2) {
+    margin-top: 0;
+    flex: 1.15; /* Найвища колонка */
+  }
+
+  .gal-img-2 {
+    width: 100%;
+  }
+  .gal-img-2 img {
+    aspect-ratio: 1 / 1.1;
+  }
+
+  .gal-img-5 {
+    width: 100%;
+  }
+  .gal-img-5 img {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* --- ПРАВА КОЛОНКА --- */
+  .gal-column:nth-child(3) {
+    margin-top: 0px; /* 🔥 Опускаємо так само, як ліву */
+    align-items: flex-start;
+    flex: 1.03;
+  }
+
+  .gal-img-3 {
+    width: 100%;
+  }
+  .gal-img-3 img {
+    aspect-ratio: 3 / 4;
+  }
+
+  .gal-img-6 {
+    width: 100%;
+  }
+  .gal-img-6 img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ==================================================== */
+/* ДЕКОРАЦІЇ: ЗІРОЧКИ ТА РОЗМИТІ ФІГУРИ (CONFETTI) */
+/* ==================================================== */
+.gal-decor-left,
+.gal-decor-right,
+.gal-blur-shape {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  /* Зірочки */
+  .gal-decor-left {
+    display: block;
+    position: absolute;
+    top: 15%;
+    left: -20px;
+    width: 60px;
+    z-index: 11;
+    animation: spinStar 10s linear infinite;
+  }
+
+  .gal-decor-right {
+    display: block;
+    position: absolute;
+    bottom: 30%;
+    right: 0px;
+    width: 45px;
+    z-index: 11;
+    animation: spinStar 8s linear infinite reverse;
+  }
+
+  /* Розмиті фігури з коду */
+  .gal-blur-shape {
+    display: block;
+    position: absolute;
+    background: rgba(138, 43, 226, 0.4);
+    filter: blur(15px);
+    border-radius: 8px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .gal-blur-1 {
+    width: 30px;
+    height: 40px;
+    top: -40px;
+    left: 60%;
+    transform: rotate(25deg);
+  }
+
+  .gal-blur-2 {
+    width: 45px;
+    height: 45px;
+    bottom: 10%;
+    left: -15px;
+    transform: rotate(-15deg);
+  }
+
+  .gal-blur-3 {
+    width: 30px;
+    height: 30px;
+    bottom: 25%;
+    left: 20px;
+    background: rgba(200, 150, 255, 0.5);
+    transform: rotate(40deg);
+  }
+}
